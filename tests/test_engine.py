@@ -42,7 +42,7 @@ def _settings(**overrides):
 
 
 def test_version():
-    assert __version__ == "0.1.0"
+    assert __version__ == "0.1.1"
 
 
 def test_presets_persis_kontrak():
@@ -114,8 +114,11 @@ def test_estimate_output_bytes_kasar_tapi_wajar():
 
 def test_output_dimensions():
     assert output_dimensions(640, 360, "source") == (640, 360)
-    # Jangan upscale sumber kecil.
-    assert output_dimensions(640, 360, "1080p") == (640, 360)
+    # Preset adalah tinggi output tepat: sumber kecil di-upscale
+    # (QA user 2026-12-12, pilih Full HD harus jadi Full HD).
+    assert output_dimensions(640, 360, "1080p") == (1920, 1080)
+    assert output_dimensions(1280, 720, "1080p") == (1920, 1080)
+    assert output_dimensions(640, 360, "720p") == (1280, 720)
     assert output_dimensions(1920, 1080, "720p") == (1280, 720)
     assert output_dimensions(3840, 2160, "1080p") == (1920, 1080)
     # Aspek portrait dijaga, dimensi digenapkan.
