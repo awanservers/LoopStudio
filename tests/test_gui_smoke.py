@@ -65,7 +65,6 @@ def test_main_window_terbangun_dan_semua_halaman_bisa_dibuka():
     win = MainWindow()
     try:
         win.show()
-        assert "LoopStudio v0.1.0" in win.windowTitle()
         assert f"LoopStudio v{__version__}" in win.windowTitle()
         # Wizard 5 halaman.
         assert win.stack.count() == 5
