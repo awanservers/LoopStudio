@@ -1,4 +1,4 @@
-# LoopStudio v0.1.0
+# LoopStudio v0.1.1
 
 Aplikasi Windows ringan untuk mengubah **video pendek menjadi video
 loop panjang** yang sambungannya halus, pakai ffmpeg.
