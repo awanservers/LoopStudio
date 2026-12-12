@@ -31,7 +31,12 @@ from app.ffmpeg_utils import find_ffmpeg
 
 pytestmark = pytest.mark.ffmpeg
 
-FFMPEG = find_ffmpeg() if shutil.which("ffmpeg") else None
+try:
+    # find_ffmpeg juga menemukan bundel ffmpeg/bin di repo (CI),
+    # bukan cuma PATH — guard pakai which membuat e2e ter-skip di CI.
+    FFMPEG = find_ffmpeg()
+except FileNotFoundError:
+    FFMPEG = None
 skip_tanpa_ffmpeg = pytest.mark.skipif(
     FFMPEG is None, reason="ffmpeg tidak tersedia"
 )
