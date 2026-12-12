@@ -97,7 +97,8 @@ class ExportSettings:
     output: str
     crossfade: float
     target_seconds: float
-    resolution: str = "source"   # "source" | "720p" | "1080p"
+    # Default Full HD: sumber user selalu 720p, output maunya FHD.
+    resolution: str = "1080p"    # "source" | "720p" | "1080p"
     quality: str = "cepat"       # "cepat" | "kecil"
     audio_mode: str = "none"     # "none" | "single" | "playlist"
     audio_files: list[str] = field(default_factory=list)
