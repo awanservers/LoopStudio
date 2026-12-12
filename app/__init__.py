@@ -5,5 +5,5 @@ dan kepala video sumber, lalu unit itu diduplikat dengan stream copy
 sepanjang target. Audio di-mux terpisah (tidak ikut loop video).
 """
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 APP_NAME = "LoopStudio"
