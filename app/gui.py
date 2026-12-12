@@ -589,9 +589,10 @@ class MainWindow(QMainWindow):
             current=3600)
         self.target_combo.setObjectName("targetCombo")
         form.addRow("Durasi target:", self.target_combo)
+        # Default Full HD: sumber user selalu 720p, output maunya FHD.
         self.resolution_combo = _combo(
             [(label, value) for label, value in RESOLUTION_PRESETS],
-            current="source")
+            current="1080p")
         self.resolution_combo.setObjectName("resolutionCombo")
         form.addRow("Resolusi output:", self.resolution_combo)
         self.quality_combo = _combo(
