@@ -70,8 +70,8 @@ QUALITY_PRESETS = [
 AUDIO_MODES = ("none", "single", "playlist")
 AUDIO_ORDERS = ("urut", "acak")
 
-# Batas tinggi untuk preset resolusi (lebar mengikuti aspek).
-_RESOLUTION_MAX_HEIGHT = {"720p": 720, "1080p": 1080}
+# Tinggi output tepat untuk preset resolusi (lebar mengikuti aspek).
+_RESOLUTION_TARGET_HEIGHT = {"720p": 720, "1080p": 1080}
 
 # Konfigurasi encoder per kualitas.
 _ENCODERS = {
@@ -287,20 +287,22 @@ def estimate_output_bytes(
 
 
 def output_dimensions(width: int, height: int, resolution: str) -> tuple[int, int]:
-    """Dimensi output: jaga aspek, genap, jangan upscale.
+    """Dimensi output: jaga aspek, genap, tepat setinggi preset.
 
-    Preset 720p/1080p membatasi TINGGI maksimum; sumber yang lebih
-    kecil dibiarkan apa adanya (selain digenapkan untuk yuv420p).
+    Preset 720p/1080p adalah tinggi output yang dipilih user:
+    sumber lebih kecil di-upscale, sumber lebih besar di-downscale.
+    (QA user 2026-12-12: pilih Full HD harus menghasilkan Full HD,
+    bukan mengikuti resolusi sumber.)
     """
     width = int(width or 0)
     height = int(height or 0)
     if width <= 0 or height <= 0:
         return (0, 0)
-    max_height = _RESOLUTION_MAX_HEIGHT.get(resolution)
-    if max_height and height > max_height:
-        scale = max_height / height
+    target_height = _RESOLUTION_TARGET_HEIGHT.get(resolution)
+    if target_height and height != target_height:
+        scale = target_height / height
         width = int(round(width * scale))
-        height = max_height
+        height = target_height
     # yuv420p butuh dimensi genap.
     width = max(2, width - (width % 2))
     height = max(2, height - (height % 2))
@@ -410,6 +412,9 @@ def build_unit_command(settings: ExportSettings, info: dict, unit_path) -> list[
     # Normalisasi kedua cabang persis sama (xfade menuntut ukuran,
     # fps, format, SAR, dan timebase yang identik).
     scale_part = f"scale={out_w}:{out_h}:flags=lanczos," if out_w and out_h else ""
+    # Upscale cenderung lembut; unsharp tipis mengembalikan ketegasan tepi.
+    if out_h and int(info.get("height", 0) or 0) and out_h > int(info["height"]):
+        scale_part += "unsharp=5:5:0.6:5:5:0.0,"
     normalize = (
         f"fps={fps_text},{scale_part}setsar=1,format=yuv420p,settb=AVTB"
     )
