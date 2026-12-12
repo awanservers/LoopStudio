@@ -285,3 +285,17 @@ def test_batal_cepat_tanpa_proses_yatim(tmp_path):
     # Beri jeda singkat lalu pastikan tidak ada ffmpeg anak tersisa.
     time.sleep(0.3)
     assert _ffmpeg_anak_kita() == []
+
+
+@skip_tanpa_ffmpeg
+def test_export_upscale_ke_full_hd(video_sumber, tmp_path):
+    """QA user 2026-12-12: pilih Full HD harus menghasilkan Full HD,
+    walau sumbernya lebih kecil (640x360 -> 1920x1080)."""
+    output = tmp_path / "hasil-fhd.mp4"
+    run_export(ExportSettings(
+        source=str(video_sumber), output=str(output),
+        crossfade=2.0, target_seconds=12.0, resolution="1080p",
+    ))
+    info = probe_video(str(output))
+    assert (info["width"], info["height"]) == (1920, 1080)
+    assert info["duration"] == pytest.approx(12.0, abs=0.5)
