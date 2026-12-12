@@ -101,7 +101,7 @@ def test_export_loop_30_detik_tanpa_audio(video_sumber, tmp_path):
     hasil = run_export(
         ExportSettings(
             source=str(video_sumber), output=str(output),
-            crossfade=2.0, target_seconds=30.0,
+            crossfade=2.0, target_seconds=30.0, resolution="source",
         ),
         progress_cb=lambda pct, msg: persen.append(pct),
     )
