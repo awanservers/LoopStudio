@@ -42,7 +42,7 @@ def _settings(**overrides):
 
 
 def test_version():
-    assert __version__ == "0.1.1"
+    assert __version__ == "0.1.2"
 
 
 def test_presets_persis_kontrak():
@@ -230,7 +230,7 @@ def test_build_final_command_playlist_concat():
 
 def test_settings_default():
     settings = _settings()
-    assert settings.resolution == "source"
+    assert settings.resolution == "1080p"
     assert settings.quality == "cepat"
     assert settings.audio_mode == "none"
     assert settings.audio_files == []
